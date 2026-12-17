@@ -1,0 +1,18 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+df = sns.load_dataset('penguins')
+df = df.dropna()
+print(df.head())
+print(df.info())
+print(df.describe())
+print('Species:',df['species'].unique())
+print('Islands:',df['island'].unique())
+sns.kdeplot(data=df,x='flipper_length_mm',hue='species',fill=True)
+plt.title('Flipper Length Shape by Species(KDE)')
+plt.xlabel('Flipper Length (mm)')
+plt.show()
+sns.histplot(data=df,x='body_mass_g',bins=15,color='steelblue')
+plt.title('Distribution of Penguin Body Mass')
+plt.xlabel('Body mass in grams(g)')
+plt.ylabel('Count')
+plt.show()
